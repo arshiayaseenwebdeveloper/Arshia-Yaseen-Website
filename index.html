@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arshia Yaseen Portfolio</title>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<style>
+
+/* General */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+/* Buttons */
+.btn-custom {
+    background-color: #a87a2a;
+    color: white;
+    border-radius: 30px;
+    padding: 10px 25px;
+}
+
+/* Sections */
+.section {
+    padding: 80px 0;
+}
+img {
+    transition: 0.3s;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+.card-img-top{
+  height:35vh;
+}
+.card{
+  border: 3px solid black;
+}
+hr{
+  color: red;
+}
+#showBtn{
+  width: 300px;
+  height: 50px;
+  background-color: tomato;
+  color: black;
+  font-weight: bold;
+  border: 4px solid black;
+}
+#showBtn:hover{
+  background-color: black;
+  color: tomato;
+  font-weight: bold;
+  border: 4px solid black;
+}
+.card{
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.card-img-top{
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+#showBtn{
+  width: 220px;
+  height: 50px;
+  background-color: #a87a2a;
+  color: white;
+  border-radius: 30px;
+  border: none;
+  transition: 0.3s;
+}
+
+#showBtn:hover{
+  background-color: black;
+  color: white;
+}
+h1{
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+h4{
+  font-weight: 600;
+}
+section{
+  background-color: #f9f9f9;
+}
+
+section:nth-child(even){
+  background-color: white;
+}
+i{
+  margin-left: 8px;
+}
+.black{
+  background-color: black;
+  color: white;
+  border: 2px solid white;
+}
+.skill-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.skill-icon{
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: #a87a2a;}
+
+#about img {
+  max-width: 300px;
+  border-radius: 15px;
+}
+
+#about {
+  background-color: #ffffff;
+}
+
+#about p {
+  color: #555;
+  line-height: 1.7;
+}
+html{
+  scroll-behavior: smooth;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.btn-custom {
+  background-color: #a87a2a;
+  color: white;
+  border-radius: 30px;
+  padding: 10px 25px;
+  transition: 0.3s;
+}
+
+.btn-custom:hover {
+  background-color: black;
+  transform: scale(1.05);
+  color: white;
+}
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:0.3s;
+}
+
+.project-card:hover .overlay {
+  opacity:1;
+}
+#topBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: none;
+  border: none;
+  background: #a87a2a;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50%;
+}
+#topBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: none;
+  border: none;
+  background: #a87a2a;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+#topBtn:hover {
+  background: black;
+  transform: scale(1.1);
+  color: white;
+}
+.card img {
+  transition: 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+.nav-link:hover {
+  color: #a87a2a !important;
+}
+
+  
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white sticky-top">
+  <div class="container ">
+    <a class="navbar-brand fw-bold">ARSHIA YASEEN</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero d-flex align-items-center text-center fade-in">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Hi, I'm Arshia Yaseen</h1>
+    <p class="lead"><span id="typing">Front-End Developer</span></p>
+    <p class="lead typing">I build modern, responsive and user-friendly websites.</p>
+    <a href="#projects" class="btn btn-custom mt-3">View My Work</a>
+  </div>
+</section>
+<!-- Hero end -->
+<br><br><br>
+<!-- About Section Start -->
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Left Side (Image) -->
+      <div class="col-md-5 text-center mb-4" data-aos="fade-up">
+        <img src="images/1751239010564.jfif" class="img-fluid rounded shadow" alt="Profile Image">
+      </div>
+
+      <!-- Right Side (Content) -->
+      <div class="col-md-7" data-aos="fade-up">
+        <h2 class="fw-bold mb-3">About Me</h2>
+
+        <p>
+          I am a passionate and dedicated <strong>Front-End Developer</strong> with a strong interest 
+          in creating modern, responsive, and user-friendly websites. I specialize in building clean 
+          and visually appealing interfaces using HTML, CSS, JavaScript, and Bootstrap.
+        </p>
+
+        <p>
+          Alongside development, I have a creative background in <strong>graphic design</strong>, 
+          including logo design and digital content creation using tools like Adobe Illustrator and Canva.
+        </p>
+
+        <p>
+          I enjoy turning ideas into real-world projects and continuously improving my skills by working 
+          on different web designs. My goal is to build high-quality digital experiences that combine 
+          creativity with functionality.
+        </p>
+
+        <!-- Buttons -->
+        <div class="mt-4">
+  <a href="images/My CV (2).pdf" download class="btn btn-custom me-3">Download CV</a>
+  <a href="mailto:arshiayaseen751@gmail.com" class="btn btn-dark">Contact Me</a>
+</div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- About Section End -->
+ <br><br><br>
+ <section class="container py-5 text-center">
+  <h1 class="mb-5">My Services</h1>
+
+  <div class="row g-4">
+
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-code skill-icon"></i>
+        <h5>Web Development</h5>
+        <p>Responsive and modern websites using HTML, CSS, JavaScript</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-palette skill-icon"></i>
+        <h5>UI Design</h5>
+        <p>Clean, attractive and user-friendly interface designs</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-pen-nib skill-icon"></i>
+        <h5>Logo Design</h5>
+        <p>Creative branding and logo creation using Illustrator</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- page ende -->
+<br><br><br>
+<!-- statistic page start -->
+ <section class="container text-center py-5">
+  <div class="row">
+
+    <div class="col-md-3 mb-2">
+      <h2>10+</h2>
+      <p>Projects</p>
+    </div>
+
+    <div class="col-md-3 mb-2">
+      <h2>11+</h2>
+      <p>Skills</p>
+    </div>
+
+    <div class="col-md-3 mb-2">
+      <h2>5+</h2>
+      <p>Web Designs</p>
+    </div>
+
+    <div class="col-md-3 mb-2">
+      <h2>100%</h2>
+      <p>Dedication</p>
+    </div>
+
+  </div>
+</section>
+
+ <!-- statistic page end -->
+
+
+
+<!-- page1 start -->
+<section class="container text-center align-items-center justify-content-center py-5 fade-in">
+<div class="row align-items-center justify-content-center text-center ">
+  <h1 class="text-center">MY LOGO DESIGNS</h1> 
+  <div class="col-md-4 d-flex justify-content-center mt-4 text-center align-items-center justify-content-center" data-aos="fade-up">
+    <br><br>
+    <div class="card text-center align-items-center justify-content-center" style="width: 18rem;">
+  <img src="images/logo1.jfif" class="card-img-top" alt="...">
+  <div class="card-body align-items-center justify-content-center text-center">
+    <h4 class="card-title">Sports Car</h4>
+    <hr>
+    <p class="card-text"> A bold and modern automotive logo designed for a sports car brand, combining speed, power, and sleek visual identity.</p>
+
+  </div>
+</div>
+  </div>  <div class="col-md-4 d-flex justify-content-center mt-4 text-center align-items-center justify-content-center" data-aos="fade-up">
+    <br><br>
+    <div class="card text-center align-items-center justify-content-center" style="width: 18rem;">
+  <img src="images/logo2.jfif" class="card-img-top" alt="...">
+  <div class="card-body align-items-center justify-content-center text-center">
+    <h4 class="card-title">The Pet Home</h4>
+    <hr>
+    <p class="card-text">A minimalist and creative logo for a pet-related brand, symbolizing care, trust, and companionship through simple visual elements.</p>
+   
+  </div>
+</div>
+  </div>  <div class="col-md-4 d-flex justify-content-center mt-4 text-center align-items-center justify-content-center" data-aos="fade-up">
+    <br><br>
+    <div class="card  text-center align-items-center justify-content-center d-flex" style="width: 18rem;">
+  <img src="images/logo3.jfif" class="card-img-top" alt="...">
+  <div class="card-body align-items-center justify-content-center text-center">
+    <h4 class="card-title">Luxurious</h4>
+    <hr>
+    <p class="card-text">An elegant luxury logo designed with gold accents and ornamental details to represent premium quality and sophistication.</p>
+ 
+  </div>
+</div>
+  </div>
+</div>
+<div class="row align-items-center justify-content-center">
+  <div class="col-md-4 d-flex justify-content-center mt-4 text-center align-items-center justify-content-center" data-aos="fade-up">
+    <br><br>
+    <div class="card  text-center align-items-center justify-content-center" style="width: 18rem;">
+  <img src="images/logo4.jfif" class="card-img-top" alt="...">
+  <div class="card-body align-items-center justify-content-center text-center">
+    <h4 class="card-title">Creative Art Logo</h4>
+    <hr>
+    <p class="card-text">A vibrant and creative logo design inspired by music and art, using colorful elements  to represent creativity and expression.</p>
+  </div>
+</div>
+  </div>
+  <div class="col-md-4 d-flex justify-content-center mt-4 text-center align-items-center justify-content-center" data-aos="fade-up">
+    <br><br>
+    <div class="card text-center align-items-center justify-content-center" style="width: 18rem;">
+  <img src="images/logo5.jfif" class="card-img-top" alt="...">
+  <div class="card-body align-items-center justify-content-center text-center">
+    <h4 class="card-title">Luxurious</h4>
+    <hr>
+    <p class="card-text">A powerful and bold animal-themed logo featuring a lion, representing strength, leadership, and dominance in branding.</p>
+   
+  </div>
+</div>
+  </div>
+</div>
+</section>
+<!-- page1 end -->
+ <br><br><br>
+ <!-- page 2 start -->
+  <section class="container text-center align-items-center justify-content-center py-5 fade-in">
+    <h1 class="text-center">My Web Designs</h1>
+    <div class="row container text-center align-items-center justify-content-center">
+      <div class="col-md-6 container text-center align-items-center justify-content-center" data-aos="fade-up">
+        <br>
+        <div class="card project-card container text-center align-items-center justify-content-center" style="width: 19rem;">
+  <img src="images/d1.PNG" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h4 class="card-title">FoodFun Website</h4>
+    <div class="overlay">
+    <a href="https://arshiayaseenwebdeveloper.github.io/Website-11/" class="btn btn-primary">View Details</a>
+    </div>
+  </div>
+</div>
+      </div>
+      <div class="col-md-6" data-aos="fade-up">
+        <br>
+        <div class="card project-card container text-center align-items-center justify-content-center" style="width: 19rem;">
+  <img src="images/d2.PNG" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h4 class="card-title">Elderly Care Website</h4>
+   <div class="overlay">
+    <a href="https://arshiayaseenwebdeveloper.github.io/website-10/" class="btn btn-primary">View Details</a>
+ </div>
+  </div>
+</div>
+      </div>
+     
+       <div class="row">
+      <div class="col-md-6" data-aos="fade-up">
+        <br>
+        <div class="card project-card container text-center align-items-center justify-content-center" style="width: 19rem;">
+  <img src="images/d3.PNG" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h4 class="card-title">Clothes Website</h4>
+   <div class="overlay">
+    <a href="https://arshiayaseenwebdeveloper.github.io/Website-12/" class="btn btn-primary">View Details</a>
+ </div>
+  </div>
+</div>
+      </div>
+      <div class="col-md-6" data-aos="fade-up">
+        <br>
+        <div class="card project-card container text-center align-items-center justify-content-center" style="width: 19rem;">
+  <img src="images/d4.PNG" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h4 class="card-title">Sweet Cake Website</h4>
+   <div class="overlay">
+    <a href="https://arshiayaseenwebdeveloper.github.io/Final-Exam-task-3/" class="btn btn-primary">View Details</a>
+  </div>
+  </div>
+</div>
+<br>
+      </div>
+<br>
+<section class="text-center align-items-center justify-content-center fade-in">
+<button onclick="toggleProjects()"id="showBtn" class="text-center align-items-center justify-content-center">Show More</button>
+
+<div id="moreProjects" style="display: none;">
+   <div class="row container text-center align-items-center justify-content-center">
+      <div class="col-md-6 container text-center align-items-center justify-content-center" data-aos="fade-up">
+        <br>
+        <div class="card project-card container text-center align-items-center justify-content-center" style="width: 19rem;">
+          <img src="images/d5.PNG" class="card-img-top" alt="...">
+          <div class="card-body">
+            <h4 class="card-title">Heating and Air Conditioning Website</h4>
+           <div class="overlay">
+            <a href="https://arshiayaseenwebdeveloper.github.io/Final-Exam-task-2/" class="btn btn-primary">View Details</a>
+         </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" data-aos="fade-up">
+        <br>
+        <div class="card project-card container text-center align-items-center justify-content-center" style="width: 19rem;">
+          <img src="images/d6.PNG" class="card-img-top" alt="...">
+          <div class="card-body  text-center align-items-center justify-content-center">
+            <h4 class="card-title">Adeventure Website</h4>
+           <div class="overlay">
+            <a href="https://arshiayaseenwebdeveloper.github.io/Final-Exam-task-1/" class="btn btn-primary">View Details</a>
+          </div>
+          </div>
+        </div>
+      </div>
+   </div>
+</div>
+
+    </div>
+  </section>
+  </section>
+ <!-- page 2 end -->
+<br><br><br>
+<!-- page 3 start -->
+ <!-- page 3 start -->
+<section class="container py-5 text-center fade-in py-5">
+  <h1 class="mb-5">My Skills</h1>
+
+  <div class="row g-4 justify-content-center">
+
+    <!-- Row 1 -->
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-brands fa-html5 skill-icon"></i>
+        <h5>HTML5</h5>
+        <p>Semantic & modern structure</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-brands fa-css3-alt skill-icon"></i>
+        <h5>CSS3</h5>
+        <p>Responsive & animations</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-brands fa-js skill-icon"></i>
+        <h5>JavaScript</h5>
+        <p>Interactive UI & logic</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-brands fa-github skill-icon"></i>
+        <h5>GitHub</h5>
+        <p>Version control</p>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="col-md-3 col-sm-6"  data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-brands fa-bootstrap skill-icon"></i>
+        <h5>Bootstrap</h5>
+        <p>Responsive framework</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-layer-group skill-icon"></i>
+        <h5>Flexbox</h5>
+        <p>Layout systems</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-pen-nib skill-icon"></i>
+        <h5>Adobe Illustrator</h5>
+        <p>Vector & logo design</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-video skill-icon"></i>
+        <h5>Video Editing</h5>
+        <p>Creative media editing</p>
+      </div>
+    </div>
+
+    <!-- Row 3 (Remaining skills) -->
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-paintbrush skill-icon"></i>
+        <h5>Canva</h5>
+        <p>Graphic design</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-file-word skill-icon"></i>
+        <h5>MS Office</h5>
+        <p>Documentation & reports</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6" data-aos="fade-up">
+      <div class="skill-card">
+        <i class="fa-solid fa-crown skill-icon"></i>
+        <h5>Logo Design</h5>
+        <p>Brand identity creation</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<button onclick="topFunction()" id="topBtn">↑</button>
+<!-- page 3 end -->
+<!-- page 3 end -->
+<br><br><br>
+<!-- contact start -->
+ <section id="contact" class="container py-5 text-center">
+  <h1 class="mb-4">Contact Me</h1>
+
+  <p>Email: arshiayaseen751@gmail.com</p>
+  <p>GitHub: arshiayaseenwebdeveloper</p>
+
+  <form class="mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-4 mb-3">
+        <input type="text" class="form-control" placeholder="Your Name">
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <input type="email" class="form-control" placeholder="Your Email">
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8 mb-3">
+        <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+      </div>
+    </div>
+
+    <button class="btn btn-custom">Send Message</button>
+  </form>
+</section>
+ <!-- contact end -->
+<br><br><br>
+<!-- footer -->
+<footer class="text-center py-4 bg-dark text-white">
+  <p>© 2026 Arshia Yaseen | All Rights Reserved</p>
+
+  <div>
+    <a href="mailto:arshiayaseen751@gmail.com" class="text-white me-3">
+      <i class="fa-solid fa-envelope"></i>
+    </a>
+    <a href="https://github.com/arshiayaseenwebdeveloper" class="text-white me-3">
+      <i class="fa-brands fa-github"></i>
+    </a>
+    <a href="https://www.linkedin.com/in/arshia-yaseen-81868536a/" class="text-white">
+      <i class="fa-brands fa-linkedin"></i>
+    </a>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
